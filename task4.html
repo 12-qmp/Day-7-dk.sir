@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>password detector</h2>
+
+    <form id="form">
+        <input type="password" id="password" placeholder="Enter password">
+        <button type="submit">Submit</button>
+    </form>
+    <body>
+    <script>
+        const form = document.querySelector("#form")
+        const passwordInput = document.querySelector("#password");
+
+        function hasUpperCase(str) {
+            return /[A-Z]/.test(str);
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault()
+
+            let password = passwordInput.value;
+
+            if(password.length > 8 && password.length <= 10 && hasUpperCase(password)) {
+                alert("Password is valid")
+            }
+            else {
+                alert("Password is invalid")
+            }
+
+        })
+    </script>
+</body>
+</html>
